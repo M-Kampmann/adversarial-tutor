@@ -21,7 +21,7 @@ function SidePanel() {
     chrome.storage.sync.get(['apiKey', 'model', 'difficulty'], (result) => {
       setSettings({
         apiKey: result.apiKey || '',
-        model: result.model || 'gpt-4-turbo-preview',
+        model: result.model || 'claude-sonnet-4-20250514',
         difficulty: result.difficulty || 'normal'
       })
     })

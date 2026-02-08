@@ -12,7 +12,7 @@ The Adversarial Tutor doesn't teach—it tests. It challenges vague explanations
 
 - **Popup Interface**: Quick session setup with topic and optional source URL
 - **Side Panel Chat**: Full tutoring conversation interface
-- **AI-Powered Testing**: OpenAI GPT models challenge your understanding
+- **AI-Powered Testing**: Claude (Anthropic) models challenge your understanding
 - **Difficulty Levels**: Choose from gentle, normal, or strict modes
 - **Session History**: Track your learning sessions
 - **Privacy First**: All data stored locally, API key encrypted
@@ -48,15 +48,15 @@ The production build will be in `build/chrome-mv3-prod`.
 
 ## Setup
 
-1. **Get OpenAI API Key**
-   - Visit [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+1. **Get Anthropic API Key**
+   - Visit [console.anthropic.com/settings/keys](https://console.anthropic.com/settings/keys)
    - Create a new API key
-   - Copy the key (starts with `sk-`)
+   - Copy the key (starts with `sk-ant-`)
 
 2. **Configure Extension**
    - Click the extension icon and go to Settings
    - Paste your API key
-   - Choose your preferred model (GPT-4 Turbo recommended)
+   - Choose your preferred model (Claude Sonnet 4 recommended)
    - Select difficulty level
    - Click "Save Settings"
 
@@ -88,7 +88,7 @@ The production build will be in `build/chrome-mv3-prod`.
 
 - ✓ API key stored in Chrome's encrypted sync storage
 - ✓ All conversations stored locally in your browser
-- ✓ No data sent to external servers (except OpenAI API)
+- ✓ No data sent to external servers (except Anthropic API)
 - ✓ No analytics or tracking
 
 ## Tech Stack
@@ -96,7 +96,7 @@ The production build will be in `build/chrome-mv3-prod`.
 - **Framework**: [Plasmo](https://docs.plasmo.com) - The browser extension framework
 - **UI**: React + TypeScript
 - **Styling**: Tailwind CSS
-- **AI**: OpenAI GPT-4/GPT-3.5 API
+- **AI**: Anthropic Claude API
 
 ## Development
 
@@ -139,7 +139,7 @@ npm run package  # Create .zip for distribution
 - [ ] Progress tracking and analytics
 - [ ] Spaced repetition reminders
 - [ ] Export session transcripts
-- [ ] Support for other LLM providers (Anthropic, etc.)
+- [ ] Support for other LLM providers (OpenAI, etc.)
 
 ## License
 

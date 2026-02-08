@@ -35,7 +35,7 @@ function IndexPopup() {
     }
 
     if (!hasApiKey) {
-      alert('Please set your OpenAI API key in the options page')
+      alert('Please set your Anthropic API key in the options page')
       chrome.runtime.openOptionsPage()
       return
     }
@@ -102,7 +102,7 @@ function IndexPopup() {
               onClick={() => chrome.runtime.openOptionsPage()}
               className="underline hover:text-yellow-900"
             >
-              Configure your OpenAI API key
+              Configure your Anthropic API key
             </button>
           </p>
         </div>

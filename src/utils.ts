@@ -49,8 +49,8 @@ export function completeSession(session: Session): Session {
  */
 export function isValidApiKey(apiKey: string): boolean {
   if (!apiKey || typeof apiKey !== 'string') return false
-  // OpenAI keys start with 'sk-' and are at least 20 chars
-  return apiKey.startsWith('sk-') && apiKey.length >= 20
+  // Anthropic keys start with 'sk-ant-' and are at least 20 chars
+  return apiKey.startsWith('sk-ant-') && apiKey.length >= 20
 }
 
 /**
@@ -59,7 +59,7 @@ export function isValidApiKey(apiKey: string): boolean {
 export function getDefaultSettings(): Settings {
   return {
     apiKey: '',
-    model: 'gpt-4-turbo',
+    model: 'claude-sonnet-4-20250514',
     difficulty: 'normal'
   }
 }

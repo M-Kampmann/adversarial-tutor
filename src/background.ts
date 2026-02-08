@@ -18,17 +18,25 @@ async function handleChatRequest(payload: {
   const { messages, apiKey, model } = payload
 
   try {
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    // Separate system message from conversation
+    const systemMessage = messages.find(m => m.role === 'system')?.content || ''
+    const conversationMessages = messages
+      .filter(m => m.role !== 'system')
+      .map(m => ({ role: m.role, content: m.content }))
+
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
       },
       body: JSON.stringify({
         model,
-        messages: messages.map(m => ({ role: m.role, content: m.content })),
-        temperature: 0.7,
-        max_tokens: 1000
+        max_tokens: 1024,
+        system: systemMessage,
+        messages: conversationMessages
       })
     })
 
@@ -38,7 +46,7 @@ async function handleChatRequest(payload: {
     }
 
     const data = await response.json()
-    const content = data.choices[0]?.message?.content
+    const content = data.content?.[0]?.text
 
     if (!content) {
       throw new Error('No response from AI')
@@ -46,7 +54,7 @@ async function handleChatRequest(payload: {
 
     return { content }
   } catch (error) {
-    console.error('OpenAI API error:', error)
+    console.error('Anthropic API error:', error)
     throw error
   }
 }

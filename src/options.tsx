@@ -2,9 +2,9 @@ import { useState, useEffect } from "react"
 import "./style.css"
 
 const MODELS = [
-  { value: 'gpt-4-turbo-preview', label: 'GPT-4 Turbo (Recommended)' },
-  { value: 'gpt-4', label: 'GPT-4' },
-  { value: 'gpt-3.5-turbo', label: 'GPT-3.5 Turbo (Faster, cheaper)' }
+  { value: 'claude-sonnet-4-20250514', label: 'Claude Sonnet 4 (Recommended)' },
+  { value: 'claude-3-5-sonnet-20241022', label: 'Claude 3.5 Sonnet' },
+  { value: 'claude-3-5-haiku-20241022', label: 'Claude 3.5 Haiku (Faster, cheaper)' }
 ]
 
 const DIFFICULTIES = [
@@ -15,7 +15,7 @@ const DIFFICULTIES = [
 
 function OptionsIndex() {
   const [apiKey, setApiKey] = useState("")
-  const [model, setModel] = useState("gpt-4-turbo-preview")
+  const [model, setModel] = useState("claude-sonnet-4-20250514")
   const [difficulty, setDifficulty] = useState<'strict' | 'normal' | 'gentle'>('normal')
   const [saved, setSaved] = useState(false)
   const [showKey, setShowKey] = useState(false)
@@ -30,7 +30,7 @@ function OptionsIndex() {
 
   const handleSave = () => {
     if (!apiKey.trim()) {
-      alert('Please enter your OpenAI API key')
+      alert('Please enter your Anthropic API key')
       return
     }
 
@@ -73,17 +73,17 @@ function OptionsIndex() {
           {/* API Key */}
           <div>
             <label className="block text-sm font-semibold text-gray-900 mb-2">
-              OpenAI API Key *
+              Anthropic API Key *
             </label>
             <p className="text-sm text-gray-600 mb-3">
               Get your API key from{" "}
               <a
-                href="https://platform.openai.com/api-keys"
+                href="https://console.anthropic.com/settings/keys"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 hover:underline"
               >
-                platform.openai.com/api-keys
+                console.anthropic.com
               </a>
             </p>
             <div className="relative">
@@ -91,7 +91,7 @@ function OptionsIndex() {
                 type={showKey ? "text" : "password"}
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
-                placeholder="sk-..."
+                placeholder="sk-ant-..."
                 className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm"
               />
               <button
@@ -123,7 +123,7 @@ function OptionsIndex() {
               ))}
             </select>
             <p className="text-xs text-gray-500 mt-2">
-              GPT-4 Turbo offers the best reasoning. GPT-3.5 is faster and more cost-effective.
+              Claude Sonnet 4 offers the best reasoning. Haiku is faster and more cost-effective.
             </p>
           </div>
 

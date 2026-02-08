@@ -113,15 +113,16 @@ describe('completeSession', () => {
 })
 
 describe('isValidApiKey', () => {
-  it('should return true for valid OpenAI key', () => {
-    expect(isValidApiKey('sk-1234567890abcdefghij')).toBe(true)
-    expect(isValidApiKey('sk-proj-1234567890abcdefghij')).toBe(true)
+  it('should return true for valid Anthropic key', () => {
+    expect(isValidApiKey('sk-ant-1234567890abcdefghij')).toBe(true)
+    expect(isValidApiKey('sk-ant-api03-1234567890abcdefghij')).toBe(true)
   })
 
   it('should return false for invalid keys', () => {
     expect(isValidApiKey('')).toBe(false)
     expect(isValidApiKey('invalid-key')).toBe(false)
-    expect(isValidApiKey('sk-short')).toBe(false)
+    expect(isValidApiKey('sk-ant-short')).toBe(false)
+    expect(isValidApiKey('sk-1234567890abcdefghij')).toBe(false) // OpenAI format
     expect(isValidApiKey(null as any)).toBe(false)
     expect(isValidApiKey(undefined as any)).toBe(false)
   })
@@ -132,7 +133,7 @@ describe('getDefaultSettings', () => {
     const settings = getDefaultSettings()
     
     expect(settings.apiKey).toBe('')
-    expect(settings.model).toBe('gpt-4-turbo')
+    expect(settings.model).toBe('claude-sonnet-4-20250514')
     expect(settings.difficulty).toBe('normal')
   })
 })
